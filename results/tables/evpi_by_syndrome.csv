@@ -1,0 +1,8 @@
+syndrome,display_name,mean_utility_posterior,mean_utility_perfect,evpi,evpi_pct_of_utility,n_scenarios
+cap_severe,Community-acquired pneumonia (severe / ICU),0.52,0.52,-0.0001,-0.0,2000
+cap_moderate,"Community-acquired pneumonia (moderate, hospitalised)",0.3374,0.3374,0.0001,0.0,2000
+uti_pyelonephritis,Urinary tract infection (pyelonephritis / urosepsis),0.6935,0.694,0.0005,0.1,2000
+intra_abdominal,Intra-abdominal infection (community-acquired),0.4386,0.4427,0.004,0.9,2000
+ssti_severe,Skin and soft tissue infection (severe / necrotising),0.5191,0.5188,-0.0003,-0.1,2000
+bacteraemia_unknown,Bacteraemia of unknown source (empirical),0.5937,0.5941,0.0004,0.1,2000
+meningitis,"Meningitis (community-acquired, adult)",0.5179,0.5175,-0.0004,-0.1,2000

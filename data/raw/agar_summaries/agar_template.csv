@@ -1,0 +1,15 @@
+pathogen,drug,year,n_tested,pct_susceptible,agar_program
+E. coli,Ceftriaxone,2023,,,AGAR Enterobacterales
+E. coli,Amoxycillin-clavulanate,2023,,,AGAR Enterobacterales
+E. coli,Gentamicin,2023,,,AGAR Enterobacterales
+E. coli,Ciprofloxacin,2023,,,AGAR Enterobacterales
+E. coli,Piperacillin-tazobactam,2023,,,AGAR Enterobacterales
+E. coli,Meropenem,2023,,,AGAR Enterobacterales
+S. aureus,Vancomycin,2023,,,AGAR Staph aureus
+S. pneumoniae,Ceftriaxone,2023,,,AGAR Pneumococcal
+K. pneumoniae,Ceftriaxone,2023,,,AGAR Enterobacterales
+K. pneumoniae,Meropenem,2023,,,AGAR Enterobacterales
+P. aeruginosa,Piperacillin-tazobactam,2023,,,AGAR Pseudomonas
+P. aeruginosa,Meropenem,2023,,,AGAR Pseudomonas
+P. aeruginosa,Gentamicin,2023,,,AGAR Pseudomonas
+P. aeruginosa,Ciprofloxacin,2023,,,AGAR Pseudomonas

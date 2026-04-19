@@ -1,0 +1,115 @@
+# Utility configuration for empirical antibiotic decision tool
+# AMENDED from pre-registration: C_cdiff scores updated to reflect published
+# meta-analysis odds ratios (Slimings & Riley 2014 JAC; PMID 24324224).
+# Amendment logged in OSF registration https://doi.org/10.17605/OSF.IO/GUCZN
+
+# --- Utility weight sets ---
+weight_sets:
+  primary:
+    w_susceptibility: 1.0
+    w_cost: 0.05
+    w_cdiff: 0.15
+    w_spectrum: 0.10
+    w_allergy: 0.50
+
+  A_pure_susceptibility:
+    w_susceptibility: 1.0
+    w_cost: 0.0
+    w_cdiff: 0.0
+    w_spectrum: 0.0
+    w_allergy: 0.50
+
+  B_cost_heavy:
+    w_susceptibility: 1.0
+    w_cost: 0.20
+    w_cdiff: 0.15
+    w_spectrum: 0.10
+    w_allergy: 0.50
+
+  C_collateral_heavy:
+    w_susceptibility: 1.0
+    w_cost: 0.05
+    w_cdiff: 0.30
+    w_spectrum: 0.20
+    w_allergy: 0.50
+
+  D_equal:
+    w_susceptibility: 1.0
+    w_cost: 0.10
+    w_cdiff: 0.10
+    w_spectrum: 0.10
+    w_allergy: 0.50
+
+# --- Drug-level parameters ---
+#
+# C_cost: relative cost (ordinal 1-5, based on Australian PBS/hospital formulary)
+#
+# C_cdiff: C. difficile risk score (ordinal 1-5), derived from meta-analysis
+#   pooled odds ratios (Slimings & Riley 2014 JAC, PMID 24324224):
+#     OR 3.20 (95% CI 1.80-5.71) — 3rd-gen cephalosporins → score 5
+#     OR 1.84 (95% CI 1.26-2.68) — carbapenems → score 3
+#     OR 1.66 (95% CI 1.17-2.35) — fluoroquinolones → score 3
+#     OR 1.45 (95% CI 1.05-2.02) — penicillin combinations → score 2
+#     OR ~1.5  (limited data)    — pip-tazo → score 2
+#     OR ~1.0  (no significant)  — aminoglycosides → score 1
+#     OR ~1.0  (IV, no oral)     — vancomycin IV → score 1
+#   Mapping: OR < 1.2 → 1; OR 1.2-1.6 → 2; OR 1.6-2.5 → 3; OR 2.5-3.5 → 4; OR > 3.5 → 5
+#
+# C_spectrum: spectrum/ecological collateral (ordinal 1-5)
+#
+# allergy_classes: cross-reactivity groups for allergy penalty
+#
+drugs:
+  amoxicillin_clavulanate:
+    display_name: "Amoxicillin-clavulanate"
+    C_cost: 1
+    C_cdiff: 2   # OR 1.45 (penicillin combinations)
+    C_spectrum: 2
+    allergy_classes: ["beta-lactam"]
+
+  ceftriaxone:
+    display_name: "Ceftriaxone"
+    C_cost: 2
+    C_cdiff: 5   # OR 3.20 (3rd-gen cephalosporins — highest risk class)
+    C_spectrum: 3
+    allergy_classes: ["beta-lactam", "cephalosporin"]
+
+  piperacillin_tazobactam:
+    display_name: "Piperacillin-tazobactam"
+    C_cost: 3
+    C_cdiff: 2   # OR ~1.5 (limited specific data; lower than cephalosporins)
+    C_spectrum: 4
+    allergy_classes: ["beta-lactam"]
+
+  meropenem:
+    display_name: "Meropenem"
+    C_cost: 4
+    C_cdiff: 3   # OR 1.84 (carbapenems)
+    C_spectrum: 5
+    allergy_classes: ["beta-lactam", "carbapenem"]
+
+  gentamicin:
+    display_name: "Gentamicin"
+    C_cost: 2
+    C_cdiff: 1   # OR ~1.0 (no significant CDI association)
+    C_spectrum: 2
+    allergy_classes: ["aminoglycoside"]
+
+  ciprofloxacin:
+    display_name: "Ciprofloxacin"
+    C_cost: 2
+    C_cdiff: 3   # OR 1.66 (fluoroquinolones)
+    C_spectrum: 3
+    allergy_classes: ["fluoroquinolone"]
+
+  vancomycin:
+    display_name: "Vancomycin"
+    C_cost: 3
+    C_cdiff: 1   # IV vancomycin; no significant CDI association (distinct from oral)
+    C_spectrum: 2
+    allergy_classes: ["glycopeptide"]
+
+# --- Normalisation ---
+# Drug parameters are ordinal 1-5; normalised to [0, 1] by dividing by 5
+# before applying weights in the utility function.
+normalisation_divisor: 5

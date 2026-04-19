@@ -1,0 +1,4 @@
+pathogen,drug,year,n_tested,pct_susceptible,agar_program
+S. aureus,Vancomycin,2023,3422,100.0,AGAR ASSOP 2023
+S. aureus,Gentamicin,2023,3422,97.8,AGAR ASSOP 2023
+S. aureus,Ciprofloxacin,2023,3422,94.7,AGAR ASSOP 2023

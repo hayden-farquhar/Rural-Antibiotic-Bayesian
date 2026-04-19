@@ -1,0 +1,165 @@
+# Syndrome-to-regimen mapping derived from Australian Therapeutic Guidelines (eTG)
+# Defines the candidate regimen set for each clinical syndrome
+# AMENDED from pre-registration: added combination regimens and eTG first-line annotations
+# Amendment logged in OSF registration https://doi.org/10.17605/OSF.IO/GUCZN
+
+# Regimen format:
+#   Single drug: "ceftriaxone"
+#   Combination: "ceftriaxone+gentamicin" (joint susceptibility = P(S to A) * P(S to B))
+#
+# etg_first_line: the actual eTG-recommended first-line regimen for this syndrome
+
+syndromes:
+  cap_severe:
+    display_name: "Community-acquired pneumonia (severe / ICU)"
+    etg_first_line: "ceftriaxone"
+    candidate_regimens:
+      - drugs: [ceftriaxone]
+        display_name: "Ceftriaxone"
+      - drugs: [ceftriaxone, gentamicin]
+        display_name: "Ceftriaxone + gentamicin"
+      - drugs: [piperacillin_tazobactam]
+        display_name: "Piperacillin-tazobactam"
+      - drugs: [meropenem]
+        display_name: "Meropenem"
+    common_pathogens:
+      - species: "Streptococcus pneumoniae"
+        probability: 0.40
+      - species: "Staphylococcus aureus"
+        probability: 0.15
+      - species: "Escherichia coli"
+        probability: 0.05
+      - species: "Klebsiella pneumoniae"
+        probability: 0.10
+      - species: "Pseudomonas aeruginosa"
+        probability: 0.10
+
+  cap_moderate:
+    display_name: "Community-acquired pneumonia (moderate, hospitalised)"
+    etg_first_line: "amoxicillin_clavulanate"
+    candidate_regimens:
+      - drugs: [amoxicillin_clavulanate]
+        display_name: "Amoxicillin-clavulanate"
+      - drugs: [ceftriaxone]
+        display_name: "Ceftriaxone"
+    common_pathogens:
+      - species: "Streptococcus pneumoniae"
+        probability: 0.50
+      - species: "Staphylococcus aureus"
+        probability: 0.10
+      - species: "Klebsiella pneumoniae"
+        probability: 0.05
+      - species: "Escherichia coli"
+        probability: 0.05
+
+  uti_pyelonephritis:
+    display_name: "Urinary tract infection (pyelonephritis / urosepsis)"
+    etg_first_line: "ceftriaxone"
+    candidate_regimens:
+      - drugs: [ceftriaxone]
+        display_name: "Ceftriaxone"
+      - drugs: [gentamicin]
+        display_name: "Gentamicin"
+      - drugs: [amoxicillin_clavulanate]
+        display_name: "Amoxicillin-clavulanate"
+      - drugs: [amoxicillin_clavulanate, gentamicin]
+        display_name: "Amoxicillin-clavulanate + gentamicin"
+      - drugs: [ciprofloxacin]
+        display_name: "Ciprofloxacin"
+      - drugs: [piperacillin_tazobactam]
+        display_name: "Piperacillin-tazobactam"
+    common_pathogens:
+      - species: "Escherichia coli"
+        probability: 0.65
+      - species: "Klebsiella pneumoniae"
+        probability: 0.15
+      - species: "Pseudomonas aeruginosa"
+        probability: 0.05
+
+  intra_abdominal:
+    display_name: "Intra-abdominal infection (community-acquired)"
+    etg_first_line: "amoxicillin_clavulanate"
+    candidate_regimens:
+      - drugs: [amoxicillin_clavulanate]
+        display_name: "Amoxicillin-clavulanate"
+      - drugs: [ceftriaxone]
+        display_name: "Ceftriaxone"
+      - drugs: [piperacillin_tazobactam]
+        display_name: "Piperacillin-tazobactam"
+      - drugs: [meropenem]
+        display_name: "Meropenem"
+    common_pathogens:
+      - species: "Escherichia coli"
+        probability: 0.45
+      - species: "Klebsiella pneumoniae"
+        probability: 0.15
+      - species: "Pseudomonas aeruginosa"
+        probability: 0.05
+
+  ssti_severe:
+    display_name: "Skin and soft tissue infection (severe / necrotising)"
+    etg_first_line: "piperacillin_tazobactam"
+    candidate_regimens:
+      - drugs: [piperacillin_tazobactam]
+        display_name: "Piperacillin-tazobactam"
+      - drugs: [piperacillin_tazobactam, vancomycin]
+        display_name: "Piperacillin-tazobactam + vancomycin"
+      - drugs: [meropenem]
+        display_name: "Meropenem"
+      - drugs: [meropenem, vancomycin]
+        display_name: "Meropenem + vancomycin"
+    common_pathogens:
+      - species: "Staphylococcus aureus"
+        probability: 0.50
+      - species: "Streptococcus pneumoniae"
+        probability: 0.05
+      - species: "Escherichia coli"
+        probability: 0.10
+      - species: "Klebsiella pneumoniae"
+        probability: 0.05
+
+  bacteraemia_unknown:
+    display_name: "Bacteraemia of unknown source (empirical)"
+    etg_first_line: "piperacillin_tazobactam"
+    candidate_regimens:
+      - drugs: [piperacillin_tazobactam]
+        display_name: "Piperacillin-tazobactam"
+      - drugs: [piperacillin_tazobactam, vancomycin]
+        display_name: "Piperacillin-tazobactam + vancomycin"
+      - drugs: [ceftriaxone]
+        display_name: "Ceftriaxone"
+      - drugs: [meropenem]
+        display_name: "Meropenem"
+      - drugs: [gentamicin]
+        display_name: "Gentamicin"
+    common_pathogens:
+      - species: "Escherichia coli"
+        probability: 0.25
+      - species: "Staphylococcus aureus"
+        probability: 0.25
+      - species: "Klebsiella pneumoniae"
+        probability: 0.10
+      - species: "Streptococcus pneumoniae"
+        probability: 0.10
+      - species: "Pseudomonas aeruginosa"
+        probability: 0.10
+
+  meningitis:
+    display_name: "Meningitis (community-acquired, adult)"
+    etg_first_line: "ceftriaxone"
+    candidate_regimens:
+      - drugs: [ceftriaxone]
+        display_name: "Ceftriaxone"
+      - drugs: [ceftriaxone, vancomycin]
+        display_name: "Ceftriaxone + vancomycin"
+      - drugs: [meropenem]
+        display_name: "Meropenem"
+    common_pathogens:
+      - species: "Streptococcus pneumoniae"
+        probability: 0.55
+      - species: "Staphylococcus aureus"
+        probability: 0.10
+      - species: "Escherichia coli"
+        probability: 0.10
+      - species: "Klebsiella pneumoniae"
+        probability: 0.05

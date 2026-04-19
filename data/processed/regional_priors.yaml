@@ -1,0 +1,420 @@
+Escherichia coli__amoxicillin_clavulanate:
+  pathogen: Escherichia coli
+  drug: amoxicillin_clavulanate
+  region: Oceania
+  alpha: 89.3186
+  beta: 9.6814
+  alpha_effective: 44.6593
+  beta_effective: 4.8407
+  mu: 0.9022
+  sigma: 0.0297
+  downweight_factor: 0.5
+  n_isolates: 1094
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Escherichia coli__ceftazidime:
+  pathogen: Escherichia coli
+  drug: ceftazidime
+  region: Oceania
+  alpha: 90.8339
+  beta: 8.1661
+  alpha_effective: 45.4169
+  beta_effective: 4.0831
+  mu: 0.9175
+  sigma: 0.0275
+  downweight_factor: 0.5
+  n_isolates: 1094
+  year_range: 2018-2024
+  source: ATLAS
+Escherichia coli__ciprofloxacin:
+  pathogen: Escherichia coli
+  drug: ciprofloxacin
+  region: Oceania
+  alpha: 84.3304
+  beta: 14.6696
+  alpha_effective: 42.1652
+  beta_effective: 7.3348
+  mu: 0.8518
+  sigma: 0.0355
+  downweight_factor: 0.5
+  n_isolates: 1094
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Escherichia coli__gentamicin:
+  pathogen: Escherichia coli
+  drug: gentamicin
+  region: Oceania
+  alpha: 91.4669
+  beta: 7.5331
+  alpha_effective: 45.7335
+  beta_effective: 3.7665
+  mu: 0.9239
+  sigma: 0.0265
+  downweight_factor: 0.5
+  n_isolates: 1094
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Escherichia coli__levofloxacin:
+  pathogen: Escherichia coli
+  drug: levofloxacin
+  region: Oceania
+  alpha: 80.9918
+  beta: 18.0082
+  alpha_effective: 40.4959
+  beta_effective: 9.0041
+  mu: 0.8181
+  sigma: 0.0386
+  downweight_factor: 0.5
+  n_isolates: 1094
+  year_range: 2018-2024
+  source: ATLAS
+Escherichia coli__meropenem:
+  pathogen: Escherichia coli
+  drug: meropenem
+  region: Oceania
+  alpha: 98.8368
+  beta: 0.1632
+  alpha_effective: 49.4184
+  beta_effective: 0.0816
+  mu: 0.9984
+  sigma: 0.0041
+  downweight_factor: 0.5
+  n_isolates: 1094
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Escherichia coli__piperacillin_tazobactam:
+  pathogen: Escherichia coli
+  drug: piperacillin_tazobactam
+  region: Oceania
+  alpha: 94.0189
+  beta: 4.9811
+  alpha_effective: 47.0095
+  beta_effective: 2.4905
+  mu: 0.9497
+  sigma: 0.0219
+  downweight_factor: 0.5
+  n_isolates: 1094
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Klebsiella pneumoniae__amoxicillin_clavulanate:
+  pathogen: Klebsiella pneumoniae
+  drug: amoxicillin_clavulanate
+  region: Oceania
+  alpha: 91.8568
+  beta: 7.1432
+  alpha_effective: 45.9284
+  beta_effective: 3.5716
+  mu: 0.9278
+  sigma: 0.0259
+  downweight_factor: 0.5
+  n_isolates: 896
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Klebsiella pneumoniae__ceftazidime:
+  pathogen: Klebsiella pneumoniae
+  drug: ceftazidime
+  region: Oceania
+  alpha: 93.3517
+  beta: 5.6483
+  alpha_effective: 46.6758
+  beta_effective: 2.8242
+  mu: 0.9429
+  sigma: 0.0232
+  downweight_factor: 0.5
+  n_isolates: 896
+  year_range: 2018-2024
+  source: ATLAS
+Klebsiella pneumoniae__ciprofloxacin:
+  pathogen: Klebsiella pneumoniae
+  drug: ciprofloxacin
+  region: Oceania
+  alpha: 90.5111
+  beta: 8.4889
+  alpha_effective: 45.2555
+  beta_effective: 4.2445
+  mu: 0.9143
+  sigma: 0.028
+  downweight_factor: 0.5
+  n_isolates: 896
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Klebsiella pneumoniae__gentamicin:
+  pathogen: Klebsiella pneumoniae
+  drug: gentamicin
+  region: Oceania
+  alpha: 95.3103
+  beta: 3.6897
+  alpha_effective: 47.6551
+  beta_effective: 1.8449
+  mu: 0.9627
+  sigma: 0.0189
+  downweight_factor: 0.5
+  n_isolates: 896
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Klebsiella pneumoniae__levofloxacin:
+  pathogen: Klebsiella pneumoniae
+  drug: levofloxacin
+  region: Oceania
+  alpha: 89.4978
+  beta: 9.5022
+  alpha_effective: 44.7489
+  beta_effective: 4.7511
+  mu: 0.904
+  sigma: 0.0295
+  downweight_factor: 0.5
+  n_isolates: 896
+  year_range: 2018-2024
+  source: ATLAS
+Klebsiella pneumoniae__meropenem:
+  pathogen: Klebsiella pneumoniae
+  drug: meropenem
+  region: Oceania
+  alpha: 98.4073
+  beta: 0.5927
+  alpha_effective: 49.2037
+  beta_effective: 0.2963
+  mu: 0.994
+  sigma: 0.0077
+  downweight_factor: 0.5
+  n_isolates: 896
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Klebsiella pneumoniae__piperacillin_tazobactam:
+  pathogen: Klebsiella pneumoniae
+  drug: piperacillin_tazobactam
+  region: Oceania
+  alpha: 91.2579
+  beta: 7.7421
+  alpha_effective: 45.629
+  beta_effective: 3.871
+  mu: 0.9218
+  sigma: 0.0268
+  downweight_factor: 0.5
+  n_isolates: 896
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Pseudomonas aeruginosa__ceftazidime:
+  pathogen: Pseudomonas aeruginosa
+  drug: ceftazidime
+  region: Oceania
+  alpha: 89.6917
+  beta: 9.3083
+  alpha_effective: 44.8459
+  beta_effective: 4.6541
+  mu: 0.906
+  sigma: 0.0292
+  downweight_factor: 0.5
+  n_isolates: 1489
+  year_range: 2018-2024
+  source: ATLAS
+Pseudomonas aeruginosa__ciprofloxacin:
+  pathogen: Pseudomonas aeruginosa
+  drug: ciprofloxacin
+  region: Oceania
+  alpha: 91.1476
+  beta: 7.8524
+  alpha_effective: 45.5738
+  beta_effective: 3.9262
+  mu: 0.9207
+  sigma: 0.027
+  downweight_factor: 0.5
+  n_isolates: 1489
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Pseudomonas aeruginosa__levofloxacin:
+  pathogen: Pseudomonas aeruginosa
+  drug: levofloxacin
+  region: Oceania
+  alpha: 82.5665
+  beta: 16.4335
+  alpha_effective: 41.2833
+  beta_effective: 8.2167
+  mu: 0.834
+  sigma: 0.0372
+  downweight_factor: 0.5
+  n_isolates: 1488
+  year_range: 2018-2024
+  source: ATLAS
+Pseudomonas aeruginosa__meropenem:
+  pathogen: Pseudomonas aeruginosa
+  drug: meropenem
+  region: Oceania
+  alpha: 91.7539
+  beta: 7.2461
+  alpha_effective: 45.877
+  beta_effective: 3.623
+  mu: 0.9268
+  sigma: 0.026
+  downweight_factor: 0.5
+  n_isolates: 1489
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Pseudomonas aeruginosa__piperacillin_tazobactam:
+  pathogen: Pseudomonas aeruginosa
+  drug: piperacillin_tazobactam
+  region: Oceania
+  alpha: 87.4567
+  beta: 11.5433
+  alpha_effective: 43.7283
+  beta_effective: 5.7717
+  mu: 0.8834
+  sigma: 0.0321
+  downweight_factor: 0.5
+  n_isolates: 1489
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Staphylococcus aureus__gentamicin:
+  pathogen: Staphylococcus aureus
+  drug: gentamicin
+  region: Oceania
+  alpha: 96.2141
+  beta: 2.7859
+  alpha_effective: 48.107
+  beta_effective: 1.393
+  mu: 0.9719
+  sigma: 0.0165
+  downweight_factor: 0.5
+  n_isolates: 1601
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Staphylococcus aureus__levofloxacin:
+  pathogen: Staphylococcus aureus
+  drug: levofloxacin
+  region: Oceania
+  alpha: 92.198
+  beta: 6.802
+  alpha_effective: 46.099
+  beta_effective: 3.401
+  mu: 0.9313
+  sigma: 0.0253
+  downweight_factor: 0.5
+  n_isolates: 1601
+  year_range: 2018-2024
+  source: ATLAS
+Staphylococcus aureus__vancomycin:
+  pathogen: Staphylococcus aureus
+  drug: vancomycin
+  region: Oceania
+  alpha: 98.901
+  beta: 0.099
+  alpha_effective: 49.4505
+  beta_effective: 0.0495
+  mu: 0.9996
+  sigma: 0.0032
+  downweight_factor: 0.5
+  n_isolates: 1601
+  year_range: 2018-2024
+  source: ATLAS+AGAR/NSW
+Streptococcus pneumoniae__ceftriaxone:
+  pathogen: Streptococcus pneumoniae
+  drug: ceftriaxone
+  region: Oceania
+  alpha: 94.5422
+  beta: 4.4578
+  alpha_effective: 47.2711
+  beta_effective: 2.2289
+  mu: 0.955
+  sigma: 0.0207
+  downweight_factor: 0.5
+  n_isolates: 533
+  year_range: 2018-2024
+  source: ATLAS
+Streptococcus pneumoniae__levofloxacin:
+  pathogen: Streptococcus pneumoniae
+  drug: levofloxacin
+  region: Oceania
+  alpha: 98.6285
+  beta: 0.3715
+  alpha_effective: 49.3143
+  beta_effective: 0.1857
+  mu: 0.9962
+  sigma: 0.0061
+  downweight_factor: 0.5
+  n_isolates: 533
+  year_range: 2018-2024
+  source: ATLAS
+Streptococcus pneumoniae__meropenem:
+  pathogen: Streptococcus pneumoniae
+  drug: meropenem
+  region: Oceania
+  alpha: 86.9268
+  beta: 12.0732
+  alpha_effective: 43.4634
+  beta_effective: 6.0366
+  mu: 0.878
+  sigma: 0.0327
+  downweight_factor: 0.5
+  n_isolates: 533
+  year_range: 2018-2024
+  source: ATLAS
+Streptococcus pneumoniae__vancomycin:
+  pathogen: Streptococcus pneumoniae
+  drug: vancomycin
+  region: Oceania
+  alpha: 98.901
+  beta: 0.099
+  alpha_effective: 49.4505
+  beta_effective: 0.0495
+  mu: 0.999
+  sigma: 0.0032
+  downweight_factor: 0.5
+  n_isolates: 533
+  year_range: 2018-2024
+  source: ATLAS
+Escherichia coli__ceftriaxone:
+  pathogen: Escherichia coli
+  drug: ceftriaxone
+  region: Oceania
+  alpha: 86.2236
+  beta: 12.7764
+  alpha_effective: 43.1118
+  beta_effective: 6.3882
+  mu: 0.8709
+  sigma: 0.0335
+  downweight_factor: 0.5
+  n_isolates: 5765
+  year_range: '2023'
+  source: ATLAS
+Klebsiella pneumoniae__ceftriaxone:
+  pathogen: Klebsiella pneumoniae
+  drug: ceftriaxone
+  region: Oceania
+  alpha: 92.159
+  beta: 6.841
+  alpha_effective: 46.0795
+  beta_effective: 3.4205
+  mu: 0.9309
+  sigma: 0.0254
+  downweight_factor: 0.5
+  n_isolates: 1780
+  year_range: '2023'
+  source: ATLAS
+Pseudomonas aeruginosa__gentamicin:
+  pathogen: Pseudomonas aeruginosa
+  drug: gentamicin
+  region: Oceania
+  alpha: 92.8586
+  beta: 6.1414
+  alpha_effective: 46.4293
+  beta_effective: 3.0707
+  mu: 0.938
+  sigma: 0.0241
+  downweight_factor: 0.5
+  n_isolates: 806
+  year_range: '2023'
+  source: ATLAS
+Staphylococcus aureus__ciprofloxacin:
+  pathogen: Staphylococcus aureus
+  drug: ciprofloxacin
+  region: Oceania
+  alpha: 93.7636
+  beta: 5.2364
+  alpha_effective: 46.8818
+  beta_effective: 2.6182
+  mu: 0.9471
+  sigma: 0.0224
+  downweight_factor: 0.5
+  n_isolates: 3422
+  year_range: '2023'
+  source: ATLAS
