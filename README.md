@@ -18,10 +18,10 @@ This repository contains the complete analysis code for a hierarchical Bayesian 
 
 | Source | URL | Access | Use |
 |--------|-----|--------|-----|
-| Pfizer ATLAS Interactive | https://atlas-surveillance.com | Free (no login for aggregate) | Regional susceptibility priors |
+| Pfizer ATLAS Interactive | https://atlas-surveillance.com | Open access; snapshot taken 19 April 2026. The site added an account requirement on 7 September 2026 | Regional susceptibility priors |
 | AGAR GnSOP 2023 | [CDI 2025](https://pubmed.ncbi.nlm.nih.gov/39965605/) | Published report | Australian gram-negative susceptibility |
 | AGAR ASSOP 2023 | [CDI 2024](https://pubmed.ncbi.nlm.nih.gov/39689908/) | Published report | Australian S. aureus susceptibility |
-| Australian Therapeutic Guidelines | https://tg.org.au | Subscription | Empirical regimen candidates |
+| Australian Therapeutic Guidelines | https://tg.org.au | Subscription. Cited only; the first-line comparator values have been removed from this repository under the publisher's conditions of use | Guideline comparator (not reproduced here) |
 
 Raw ATLAS exports are included in `data/raw/atlas_interactive/` (Oceania region, 2018-2024). AGAR data are transcribed from published reports in `data/raw/agar_summaries/`.
 

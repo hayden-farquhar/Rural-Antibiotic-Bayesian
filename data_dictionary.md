@@ -75,7 +75,7 @@ Beta distribution parameters for each pathogen-antibiotic combination.
 | Field | Description |
 |-------|-------------|
 | syndromes.{key}.display_name | Clinical syndrome name |
-| syndromes.{key}.etg_first_line | eTG-recommended first-line drug |
+| syndromes.{key}.etg_first_line | Guideline first-line drug, used only as a comparator. Empty in this deposit: the values came from a subscription guideline whose terms do not permit republication. Supply from your own licensed copy to enable the comparison |
 | syndromes.{key}.candidate_regimens[].drugs | List of drugs in the regimen |
 | syndromes.{key}.candidate_regimens[].display_name | Display name |
 | syndromes.{key}.common_pathogens[].species | Pathogen species name |
