@@ -30,3 +30,18 @@ Thumbs.db
 
 # Temporary
 *.tmp
+
+# Vivli AMR Register data (Pfizer ATLAS) and files derived from it.
+# Licensed under the Vivli data use agreement: never commit, never publish.
+# Added 2026-12-15.
+data/raw/vivli_atlas/
+data/interim/
+data/processed/vivli_aggregates/
+data/processed/regional_priors_empirical.yaml
+data/processed/regional_priors_empirical_rho.csv
+# Pattern guards in case a Vivli file is copied or regenerated elsewhere in the tree
+atlas_vivli_*
+atlas_long_*.parquet
+vivli_export__*.csv
+vivli_mu_comparison.csv
+*.parquet

@@ -101,82 +101,118 @@ def plot_shrinkage(
     print(f"Shrinkage plot saved to {output_path}")
 
 
-def plot_temporal_trends(
-    atlas_dir: Path,
+def plot_susceptibility_overview(
+    priors_path: Path,
     output_path: Path,
 ) -> None:
-    """Plot susceptibility trends over time from ATLAS data."""
-    import pandas as pd
-    from src.ingest.extract_atlas import parse_atlas_directory
+    """Plot regional prior susceptibility by pathogen and antibiotic.
 
-    df = parse_atlas_directory(atlas_dir, filter_in_scope=True)
+    Uses the combined regional priors (ATLAS + AGAR) so that all
+    pathogen-drug combinations are represented, including those
+    where ATLAS alone has no data (e.g. E. coli ceftriaxone).
+    """
+    priors = load_priors(priors_path)
 
-    # ATLAS export doesn't have per-year rows (aggregated across years)
-    # But we have the year breakdown in the metadata. Let's check.
-    if "year" not in df.columns and "year_min" in df.columns:
-        print("ATLAS exports are aggregated across years — per-year trends "
-              "not available from the interactive export format.")
-        print("Temporal trend analysis requires Vivli isolate-level data "
-              "or year-stratified queries from ATLAS Interactive.")
+    drugs_of_interest = [
+        "ceftriaxone", "ciprofloxacin", "piperacillin_tazobactam",
+        "meropenem", "gentamicin", "amoxicillin_clavulanate",
+    ]
+    drug_labels = {
+        "ceftriaxone": "Ceftriaxone",
+        "ciprofloxacin": "Ciprofloxacin",
+        "piperacillin_tazobactam": "Pip-tazo",
+        "meropenem": "Meropenem",
+        "gentamicin": "Gentamicin",
+        "amoxicillin_clavulanate": "Amox-clav",
+    }
+    pathogen_order = [
+        "Escherichia coli",
+        "Klebsiella pneumoniae",
+        "Pseudomonas aeruginosa",
+        "Staphylococcus aureus",
+        "Streptococcus pneumoniae",
+    ]
+    pathogen_labels = {
+        "Escherichia coli": "E. coli",
+        "Klebsiella pneumoniae": "K. pneumoniae",
+        "Pseudomonas aeruginosa": "P. aeruginosa",
+        "Staphylococcus aureus": "S. aureus",
+        "Streptococcus pneumoniae": "S. pneumoniae",
+    }
+    colors = {
+        "Escherichia coli": "#2ca02c",
+        "Klebsiella pneumoniae": "#1f77b4",
+        "Pseudomonas aeruginosa": "#ff7f0e",
+        "Staphylococcus aureus": "#d62728",
+        "Streptococcus pneumoniae": "#9467bd",
+    }
 
-        # Create a summary figure showing the overall susceptibility with
-        # the year range noted
-        drugs_of_interest = ["ceftriaxone", "ciprofloxacin", "piperacillin_tazobactam",
-                             "meropenem", "gentamicin", "amoxicillin_clavulanate"]
-        drug_labels = {
-            "ceftriaxone": "Ceftriaxone",
-            "ciprofloxacin": "Ciprofloxacin",
-            "piperacillin_tazobactam": "Pip-tazo",
-            "meropenem": "Meropenem",
-            "gentamicin": "Gentamicin",
-            "amoxicillin_clavulanate": "Amox-clav",
-        }
+    fig, ax = plt.subplots(figsize=(13, 6))
 
-        plot_df = df[df["drug"].isin(drugs_of_interest)].copy()
-        if plot_df.empty:
-            print("No in-scope drugs found for trend plot")
-            return
+    n_drugs = len(drugs_of_interest)
+    n_pathogens = len(pathogen_order)
+    width = 0.14
+    offsets = np.linspace(
+        -width * (n_pathogens - 1) / 2,
+        width * (n_pathogens - 1) / 2,
+        n_pathogens,
+    )
 
-        fig, ax = plt.subplots(figsize=(12, 6))
+    for i, pathogen in enumerate(pathogen_order):
+        vals = []
+        has_data = []
+        for drug in drugs_of_interest:
+            key = f"{pathogen}__{drug}"
+            if key in priors:
+                vals.append(priors[key]["mu"] * 100)
+                has_data.append(True)
+            else:
+                vals.append(0)
+                has_data.append(False)
 
-        pathogens = plot_df["pathogen"].unique()
-        x = range(len(drugs_of_interest))
-        width = 0.15
-        offsets = np.linspace(-width * len(pathogens) / 2, width * len(pathogens) / 2, len(pathogens))
+        positions = [xi + offsets[i] for xi in range(n_drugs)]
+        # Only plot bars where data exists
+        plot_vals = [v if h else np.nan for v, h in zip(vals, has_data)]
+        ax.bar(
+            positions, plot_vals, width,
+            label=pathogen_labels[pathogen],
+            color=colors[pathogen],
+            edgecolor="white", linewidth=0.5,
+        )
 
-        colors = plt.cm.Set2(np.linspace(0, 1, len(pathogens)))
+    # Reference lines
+    ax.axhline(90, color="#555555", linestyle="--", linewidth=1.0, zorder=0)
+    ax.axhline(80, color="#555555", linestyle=":", linewidth=1.0, zorder=0)
+    ax.text(n_drugs - 0.5, 90.5, "90% threshold", fontsize=8, color="#555555",
+            ha="right", va="bottom")
+    ax.text(n_drugs - 0.5, 80.5, "80% threshold", fontsize=8, color="#555555",
+            ha="right", va="bottom")
 
-        for i, pathogen in enumerate(sorted(pathogens)):
-            pdata = plot_df[plot_df["pathogen"] == pathogen]
-            vals = []
-            for drug in drugs_of_interest:
-                match = pdata[pdata["drug"] == drug]
-                vals.append(match.iloc[0]["pct_susceptible"] if not match.empty else 0)
+    ax.set_xticks(range(n_drugs))
+    ax.set_xticklabels(
+        [drug_labels[d] for d in drugs_of_interest],
+        fontsize=11, rotation=0, ha="center",
+    )
+    ax.set_ylabel("% Susceptible (regional prior)", fontsize=12)
+    ax.set_title(
+        "Regional Prior Susceptibility by Pathogen and Antibiotic\n"
+        "(ATLAS Oceania 2018\u20132024 + AGAR 2023, community-onset corrected)",
+        fontsize=13,
+    )
+    ax.legend(
+        title="Pathogen", fontsize=10, title_fontsize=11,
+        loc="lower left", framealpha=0.9,
+    )
+    ax.set_ylim(70, 102)
+    ax.set_xlim(-0.5, n_drugs - 0.5)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
 
-            positions = [xi + offsets[i] for xi in x]
-            bars = ax.bar(positions, vals, width, label=pathogen.split()[-1],
-                         color=colors[i], edgecolor="white", linewidth=0.5)
-
-        ax.set_xticks(x)
-        ax.set_xticklabels([drug_labels.get(d, d) for d in drugs_of_interest],
-                          rotation=30, ha="right")
-        ax.set_ylabel("% Susceptible", fontsize=12)
-        ax.set_title("ATLAS Oceania Susceptibility by Pathogen and Antibiotic (2018-2024)",
-                     fontsize=13)
-        ax.legend(title="Pathogen (genus)", fontsize=9, title_fontsize=10)
-        ax.set_ylim(0, 105)
-        ax.axhline(80, color="grey", linestyle=":", linewidth=0.5, alpha=0.5)
-        ax.axhline(90, color="grey", linestyle=":", linewidth=0.5, alpha=0.5)
-
-        plt.tight_layout()
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        plt.savefig(output_path, dpi=300, bbox_inches="tight")
-        plt.close()
-        print(f"Susceptibility overview saved to {output_path}")
-        return
-
-    # If per-year data is available (future: Vivli or year-stratified queries)
-    print("Per-year trend analysis would go here with year-stratified data.")
+    plt.tight_layout()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
+    plt.close()
+    print(f"Susceptibility overview saved to {output_path}")
 
 
 if __name__ == "__main__":
@@ -200,4 +236,4 @@ if __name__ == "__main__":
     )
 
     # Susceptibility overview
-    plot_temporal_trends(atlas_dir, fig_dir / "susceptibility_overview.png")
+    plot_susceptibility_overview(priors_path, fig_dir / "susceptibility_overview.png")

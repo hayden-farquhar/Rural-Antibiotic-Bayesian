@@ -8,7 +8,7 @@ Hayden Farquhar MBBS MPHTM, Independent Researcher, Finley, NSW, Australia
 
 Pre-registration: [OSF DOI: 10.17605/OSF.IO/GUCZN](https://doi.org/10.17605/OSF.IO/GUCZN)
 
-Preprint: to be posted on medRxiv
+Preprint: [Zenodo DOI: 10.5281/zenodo.19674016](https://doi.org/10.5281/zenodo.19674016)
 
 ## Overview
 
@@ -128,7 +128,7 @@ If you use this code, please cite:
 ```
 Farquhar H. A Hierarchical Bayesian Decision Tool for Empirical Antibiotic 
 Selection in Rural Australian Hospitals Using Regional Susceptibility Priors. 
-2026. Pre-registration DOI: 10.17605/OSF.IO/GUCZN
+Zenodo 2026. DOI: 10.5281/zenodo.19674016. Pre-registration DOI: 10.17605/OSF.IO/GUCZN
 ```
 
 ## License
