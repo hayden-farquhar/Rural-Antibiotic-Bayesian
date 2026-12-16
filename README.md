@@ -1,5 +1,15 @@
 # Bayesian Rural Empirical Antibiotic Decision Tool
 
+> ## WITHDRAWN
+>
+> This work was withdrawn by the author on 16 December 2026 and must not be used to guide
+> treatment. The preprint it accompanied has been withdrawn; the withdrawal notice at
+> [10.5281/zenodo.19674016](https://doi.org/10.5281/zenodo.19674016) sets out the reasons, which
+> include a validation that could not fail, incorrect handling of documented allergy, defects in
+> 18 of the 36 references, and two quantitative claims that their sources contradict.
+>
+> This repository is archived for the record only.
+
 Code and data repository for:
 
 **A Hierarchical Bayesian Decision Tool for Empirical Antibiotic Selection in Rural Australian Hospitals Using Regional Susceptibility Priors**
@@ -8,7 +18,7 @@ Hayden Farquhar MBBS MPHTM, Independent Researcher, Finley, NSW, Australia
 
 Pre-registration: [OSF DOI: 10.17605/OSF.IO/GUCZN](https://doi.org/10.17605/OSF.IO/GUCZN)
 
-Preprint: [Zenodo DOI: 10.5281/zenodo.19674016](https://doi.org/10.5281/zenodo.19674016)
+Preprint: WITHDRAWN 16 December 2026. See the withdrawal notice at [10.5281/zenodo.19674016](https://doi.org/10.5281/zenodo.19674016).
 
 ## Overview
 
@@ -123,13 +133,9 @@ pytest tests/ -v
 
 ## Citation
 
-If you use this code, please cite:
-
-```
-Farquhar H. A Hierarchical Bayesian Decision Tool for Empirical Antibiotic 
-Selection in Rural Australian Hospitals Using Regional Susceptibility Priors. 
-Zenodo 2026. DOI: 10.5281/zenodo.19674016. Pre-registration DOI: 10.17605/OSF.IO/GUCZN
-```
+This work is withdrawn and should not be cited. The preprint it accompanied was withdrawn on
+16 December 2026; the withdrawal notice at [10.5281/zenodo.19674016](https://doi.org/10.5281/zenodo.19674016)
+sets out why. The code is archived for the record only and should not be used to guide treatment.
 
 ## License
 
