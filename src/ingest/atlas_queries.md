@@ -1,6 +1,6 @@
 # ATLAS Interactive Query Guide
 
-Manual CSV extraction from atlas-surveillance.com for Project 62.
+Manual CSV extraction from atlas-surveillance.com.
 
 ## Instructions
 
